@@ -1,0 +1,94 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"MVQ-RT4LUt\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">SaaS Control</span>\",\"col\":12}},{\"id\":\"78gZ2lB_U4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Saas Control Center\",\"col\":3}},{\"id\":\"46TnlzyDpo\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Saas Settings\",\"col\":3}},{\"id\":\"iwCcJbv_hW\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Saas Plan\",\"col\":3}},{\"id\":\"gGmY1clSNS\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Saas Tenant\",\"col\":3}},{\"id\":\"J647vimowN\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Saas Payment\",\"col\":3}},{\"id\":\"0ErjC6oh3r\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Saas Activity\",\"col\":3}},{\"id\":\"3Fvybm3evy\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Saas Subscription\",\"col\":3}},{\"id\":\"RmM91lAOVg\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Saas Provisioning Log\",\"col\":3}}]",
+ "creation": "2026-12-04 20:19:56.198298",
+ "custom_blocks": [],
+ "custom_hide_from_menu": 0,
+ "custom_open_dashboard": 0,
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "upload-lg",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "SaaS Control",
+ "links": [],
+ "modified": "2026-12-04 20:24:33.579716",
+ "modified_by": "Administrator",
+ "module": "Saaserpyemen",
+ "name": "SaaS Control",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 27.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Saas Control Center",
+   "link_to": "saas-control-center",
+   "type": "Page"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Saas Settings",
+   "link_to": "SaaS Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Saas Plan",
+   "link_to": "SaaS Plan",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Saas Tenant",
+   "link_to": "SaaS Tenant",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Saas Payment",
+   "link_to": "SaaS Payment",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Saas Activity",
+   "link_to": "SaaS Activity",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Saas Subscription",
+   "link_to": "SaaS Subscription",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Saas Provisioning Log",
+   "link_to": "SaaS Provisioning Log",
+   "stats_filter": "[]",
+   "type": "DocType"
+  }
+ ],
+ "title": "SaaS Control"
+}

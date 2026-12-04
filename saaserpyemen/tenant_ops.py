@@ -158,7 +158,7 @@ def sync_usage(tenant: str) -> dict:
 	_save_snapshot(tenant_doc, usage)
 	frappe.db.commit()
 
-	# Warn once a day when a limit is crossed.
+	# Warn once a day when a limit is exceeded.
 	_check_limits_notification(tenant_doc)
 	return {"ok": True, **usage}
 
@@ -206,10 +206,10 @@ def _check_limits_notification(tenant_doc) -> None:
 		("companies_count", "max_companies", _("companies")),
 	):
 		limit = limits.get(limit_field) or 0
-		if limit and cint(tenant_doc.get(field)) >= limit:
+		if limit and cint(tenant_doc.get(field)) > limit:
 			alerts.append(f"{tenant_doc.get(field)}/{limit} {label}")
 	storage = limits.get("storage_gb") or 0
-	if storage and flt(tenant_doc.storage_used_mb) >= storage * 1024:
+	if storage and flt(tenant_doc.storage_used_mb) > storage * 1024:
 		alerts.append(f"{tenant_doc.storage_used_mb} MB / {storage} GB")
 
 	if not alerts or not tenant_doc.admin_email:
@@ -221,9 +221,9 @@ def _check_limits_notification(tenant_doc) -> None:
 	try:
 		frappe.sendmail(
 			recipients=[tenant_doc.admin_email],
-			subject=_("You are approaching your plan limits — {0}").format(tenant_doc.tenant_name),
+			subject=_("Your workspace has exceeded plan limits — {0}").format(tenant_doc.tenant_name),
 			message=(
-				f"<p>{_('Your workspace has reached the following plan limits:')}</p>"
+				f"<p>{_('Your workspace has exceeded the following plan limits:')}</p>"
 				f"<ul>{''.join(f'<li>{frappe.utils.escape_html(x)}</li>' for x in alerts)}</ul>"
 				f"<p><a href='{get_central_url()}/plans?change=1&tenant={tenant_doc.name}'>{_('Upgrade your plan')}</a></p>"
 			),
