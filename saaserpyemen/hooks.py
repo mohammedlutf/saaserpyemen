@@ -11,8 +11,8 @@ app_license = "mit"
 app_include_css = "/assets/saaserpyemen/css/saas_desk.css"
 app_include_js = "/assets/saaserpyemen/js/saas_desk.js"
 
-web_include_css = "/assets/saaserpyemen/css/saas.css?v=20261109"
-web_include_js = "/assets/saaserpyemen/js/saas.js?v=20261109"
+web_include_css = "/assets/saaserpyemen/css/saas.css?v=20261209"
+web_include_js = "/assets/saaserpyemen/js/saas.js?v=20261209"
 
 # ---------------------------------------------------------------------------
 # Website
@@ -41,6 +41,11 @@ after_migrate = "saaserpyemen.setup.setup_saas"
 # guard and the limit hooks.  These entries only act as a fallback for older
 # tenant sites that still have the full platform app installed.
 before_request = [
+	# Detect the visitor's language on first visit (Arabic browsers and
+	# visitors from Yemen/Arab countries land on /ar, everyone else stays on
+	# English at the root). A saved choice in the `preferred_language` cookie
+	# always wins, so the language toggle keeps working.
+	"saaserpyemen.i18n.detect_website_language",
 	"saaserpyemen.tenant_ops.before_request",
 	"saaserpyemen.auth.apply_webshop_saas_guard",
 ]

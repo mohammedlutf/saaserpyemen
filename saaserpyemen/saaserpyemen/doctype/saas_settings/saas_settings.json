@@ -227,6 +227,18 @@
    "label": "Website"
   },
   {
+   "fieldname": "language_section",
+   "fieldtype": "Section Break",
+   "label": "Language"
+  },
+  {
+   "fieldname": "auto_detect_language",
+   "fieldtype": "Check",
+   "label": "Auto-detect Visitor Language",
+   "default": "1",
+   "description": "On a visitor's first request, send Arabic browsers and visitors from Yemen/Arab countries to the Arabic site (/ar); everyone else stays on English at the root. The language toggle always overrides this choice."
+  },
+  {
    "fieldname": "hero_section",
    "fieldtype": "Section Break",
    "label": "Hero"

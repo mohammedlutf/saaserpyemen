@@ -17,6 +17,7 @@ DEFAULT_SETTINGS = {
 	"brand_name": "Sahbix",
 	"brand_name_ar": "سحبيكس",
 	"website_domain": "shopzadmarket.com",
+	"auto_detect_language": 1,
 	"default_currency": "USD",
 	"trial_days": 30,
 	"grace_days": 3,

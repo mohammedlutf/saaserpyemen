@@ -23,8 +23,30 @@ from saaserpyemen.utils import (
 )
 
 
+def _language_cookie() -> str | None:
+	"""Return the language saved by the toggle, if any."""
+	try:
+		from urllib.parse import unquote
+
+		raw = frappe.request.cookies.get("preferred_language")
+	except Exception:
+		raw = None
+	if not raw:
+		return None
+	try:
+		raw = unquote(raw).strip().lower()
+	except Exception:
+		raw = str(raw).strip().lower()
+	if raw.startswith("ar"):
+		return "ar"
+	if raw.startswith("en"):
+		return "en"
+	return None
+
+
 def get_language() -> str:
-	# Prefer URL prefix (/en, /ar) over cookies/User language
+	# Prefer a URL prefix (/en, /ar), then the saved cookie, then the user's
+	# account language.
 	try:
 		lang = getattr(frappe.local.flags, "saas_lang", None)
 	except Exception:
@@ -32,22 +54,21 @@ def get_language() -> str:
 	if lang in ("en", "ar"):
 		resolved = lang
 	else:
+		path = ""
 		try:
 			req = getattr(frappe.local, "request", None)
-			path = ""
 			if req:
 				path = getattr(req, "path", "") or getattr(req, "full_path", "") or ""
-			from saaserpyemen import i18n
-
-			resolved, _ = i18n._extract_lang_from_path(path)
 		except Exception:
-			# Fallback to cookie/user/language
-			lang = None
-			try:
-				lang = frappe.request.cookies.get("preferred_language")
-			except Exception:
+			path = ""
+
+		first_segment = path.lower().strip("/").split("/")[0] if path else ""
+		if first_segment in ("en", "ar"):
+			resolved = first_segment
+		else:
+			resolved = _language_cookie()
+			if not resolved:
 				lang = None
-			if lang not in ("en", "ar"):
 				user = frappe.session.user
 				if user and user != "Guest":
 					try:
@@ -55,7 +76,7 @@ def get_language() -> str:
 					except Exception:
 						lang = None
 				lang = lang or frappe.local.lang or "en"
-			resolved = "ar" if str(lang).lower().startswith("ar") else "en"
+				resolved = "ar" if str(lang).lower().startswith("ar") else "en"
 	# Keep server-side translations in sync with the language toggle.
 	frappe.local.lang = resolved
 	try:

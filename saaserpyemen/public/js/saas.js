@@ -244,6 +244,19 @@
 		} catch (e) { /* ignore */ }
 	}
 
+	function languageUrl(lang) {
+		// Preserve the query string and hash, strip any existing /en or /ar
+		// prefix, then apply the requested one. English stays at the root and
+		// Arabic is served under /ar, matching the server-side routing.
+		const pathname = (window.location.pathname || "/");
+		const parts = pathname.split("/").filter(Boolean);
+		if (parts.length && (parts[0] === "en" || parts[0] === "ar")) parts.shift();
+		const base = "/" + parts.join("/");
+		let target = base;
+		if (lang === "ar") target = base === "/" ? "/ar" : "/ar" + base;
+		return target + (window.location.search || "") + (window.location.hash || "");
+	}
+
 	function applyLanguage(lang) {
 		const arabic = lang === "ar";
 		root.classList.toggle("saas-ar", arabic);
@@ -275,15 +288,20 @@
 	}
 
 	function initLanguage() {
-		applyLanguage(DEFAULT_LANG === "ar" ? "ar" : "en");
+		const current = DEFAULT_LANG === "ar" ? "ar" : "en";
+		applyLanguage(current);
+		// Persist the language the server rendered. On the very first visit the
+		// server auto-detects Arabic for Arabic browsers / Arab countries and
+		// redirects to /ar; saving it here remembers that choice afterwards.
+		setLanguageCookie(current);
 		$$("[data-lang-toggle]").forEach(function (button) {
 			button.addEventListener("click", function () {
 				const next = isArabic() ? "en" : "ar";
 				setLanguageCookie(next);
-				// Reload so Frappe serves the matching LTR/RTL stylesheet and
-				// the server-rendered logo, instead of leaving the old
-				// direction-specific bundles in place.
-				window.location.reload();
+				// Navigate to the localized URL so Frappe serves the matching
+				// LTR/RTL stylesheet, server-rendered logo and content, instead
+				// of leaving the old direction-specific bundles in place.
+				window.location.href = languageUrl(next);
 			});
 		});
 	}

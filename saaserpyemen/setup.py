@@ -493,6 +493,19 @@ def ensure_settings():
 			settings.set(key, value)
 			changed = True
 
+	# Language auto-detection ships enabled. The Check reads as 0 for a Single
+	# whose value was never saved, so seed the row explicitly unless the admin
+	# has already made a choice (a stored 0 means "turned off").
+	try:
+		has_language_choice = frappe.db.sql(
+			"select 1 from `tabSingles` where doctype='SaaS Settings' and field='auto_detect_language'"
+		)
+	except Exception:
+		has_language_choice = True
+	if not has_language_choice:
+		settings.auto_detect_language = 1
+		changed = True
+
 	if not settings.get_password("db_root_password", raise_exception=False):
 		settings.db_root_password = "123"
 		changed = True
